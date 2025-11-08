@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/index.css">
+    <title>Todo-list</title>
+</head>
+<body>
+    <h1>Todo-list</h1>
+   <p>
+     <% 
+     Tasks.forEach(Task => { %>
+        <div class="task-list"> 
+            <div><h5><%= Task.title %> </h5></div>
+            <div><p><%= Task.description %></p></div>
+            <div>
+                <div >
+                <a href="http://localhost:<%=process.env.PORT %>/task/<%= Task.id %>/edit"> <button class="safe">edit</button></a></div>
+               <div>  <a href="http://localhost:<%=process.env.PORT %>/task/<%= Task.id %>"><button>View</button></a> </div>
+               <div> <form action="/task/<%= Task.id %>?_method=delete" method="post">
+                     <button class="denger" >delete</button></form></div>
+                </div>
+         </div>
+    <% }); %>
+   </p>
+    <a href="http://localhost:<%=process.env.PORT %>/task/new"> <button class="green">Create new task </button></a>
+</body>
+</html>
